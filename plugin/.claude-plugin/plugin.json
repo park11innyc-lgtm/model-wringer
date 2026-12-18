@@ -1,0 +1,16 @@
+{
+  "name": "model-wringer",
+  "version": "1.0.0",
+  "description": "Test whether an AI price-forecasting model has real edge: walk-forward direction and density battery against no-skill nulls and free reversal, momentum, EWMA and GARCH baselines. Research only.",
+  "author": {
+    "name": "park11innyc-lgtm",
+    "url": "https://github.com/park11innyc-lgtm"
+  },
+  "homepage": "https://github.com/park11innyc-lgtm/model-wringer",
+  "repository": "https://github.com/park11innyc-lgtm/model-wringer",
+  "license": "MIT",
+  "keywords": ["finance", "forecasting", "backtesting", "evaluation", "statistics"],
+  "privacyPolicyUrl": "https://github.com/park11innyc-lgtm/model-wringer/blob/main/plugin/PRIVACY.md",
+  "supportUrl": "https://github.com/park11innyc-lgtm/model-wringer/issues",
+  "documentationUrl": "https://github.com/park11innyc-lgtm/model-wringer/blob/main/plugin/README.md"
+}
