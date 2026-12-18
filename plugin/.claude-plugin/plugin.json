@@ -1,6 +1,6 @@
 {
   "name": "model-wringer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Test whether an AI price-forecasting model has real edge: walk-forward direction and density battery against no-skill nulls and free reversal, momentum, EWMA and GARCH baselines. Research only.",
   "author": {
     "name": "park11innyc-lgtm",

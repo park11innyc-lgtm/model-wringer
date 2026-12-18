@@ -9,13 +9,11 @@ Most "AI price models" lose to a one-line rule once you test them honestly. This
 
 This is research tooling. Never turn a verdict into a buy, sell or position recommendation.
 
-## Two routes
+## How to run it
 
-1. **Package route (preferred).** With the user's OK to install a package, clone the MIT-licensed reference implementation at https://github.com/park11innyc-lgtm/model-wringer into a virtual environment and use its CLI:
-   - `python -m wringer.cli run --adapter noise --out noise.csv` then `score --csv noise.csv` must say FAIL. If noise passes, stop: the setup is broken.
-   - Wire the model: subclass `wringer.adapters.ModelAdapter`, implement `sample_terminal_returns(hist, horizon, n_samples, rng)` returning terminal simple returns versus the last close in `hist`, using only `hist`.
-   - `run --adapter mymod:MyAdapter --out run.csv`, then `score --csv run.csv --density`.
-2. **Rebuild route.** If installing is not allowed, rebuild each test from `reference.md` in this skill. Before trusting your rebuild, run it on pure noise (must FAIL) and on a known-answer oracle (must PASS).
+Build each test from `reference.md` in this skill, in whatever analysis environment the user already has. Before trusting your build, run it on pure noise (must FAIL) and on a known-answer oracle (must PASS). If either check goes the wrong way, stop: the setup is broken.
+
+A reference implementation of the same battery is published at https://github.com/park11innyc-lgtm/model-wringer (MIT). Read it to compare your numbers. If the user wants to use it directly, they install it themselves; this skill does not install packages.
 
 ## Procedure
 
