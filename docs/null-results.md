@@ -26,7 +26,7 @@ Each number is followed by its source file in brackets. "(log)" marks a figure q
 
 ## 2. A VWAP/EMA intraday strategy on SPY
 
-**Claim.** A VWAP-trend entry with an ATR stop and a VIX filter makes money on SPY 5-minute bars.
+**Claim.** A VWAP-trend entry with an ATR stop and a VIX filter makes money on SPY 30-minute bars.
 
 **Method.** The test covered 499 sessions and 6,457 bars, with entries at the next bar's open and costs of 0 to 2 bps per side. It added a 200-shift session null, one-at-a-time parameter changes, a concentration check, and model-wringer on every eligible bar. [`vwap_project/edge_report.txt`, all figures here]
 
