@@ -1,7 +1,7 @@
 # Market models that didn't beat the market, and how I proved it
 
-> **Prove it before you trust it.** Each of four trading ideas looked like it had an edge: a foundation model, an intraday strategy, a memecoin trader and a research loop.
-> I put all four through the same tests: walk-forward data, a no-skill null, a free baseline rule, costs, and honest error bars.
+> **Prove it before you trust it.** Each of three trading ideas looked like it had an edge: a foundation model, a memecoin trader and a research loop.
+> I put all three through the same tests: walk-forward data, a no-skill null, a free baseline rule, costs, and honest error bars.
 > None survived. This note covers how each one failed and what would have fooled me otherwise.
 
 Each number is followed by its source file in brackets. "(log)" marks a figure quoted from a research log rather than a raw output file.
@@ -24,21 +24,7 @@ Each number is followed by its source file in brackets. "(log)" marks a figure q
 
 **What would have fooled me.** The authors' own recipe scored **AUC 0.552 with a t = +2.32 spread**. [`analyze_report_blocks.txt`] Its date-block interval, [0.483, 0.625], still includes 0.5. The signal is also short-term reversal in disguise: Kronos scored 0.576 and reversal alone scored 0.575, with correlation 0.468. Once reversal is controlled for, z = +1.15. [`kronos-eval/incremental_report_blocks.txt`] My first bootstrap had its own flaw. On pure noise it rejected 0.5 in **12%** of runs when it should have been 5%. Date blocks brought that to **5.7%**. [`kronos-eval/README.md`, uncertainty correction] This battery became **model-wringer**.
 
-## 2. A VWAP/EMA intraday strategy on SPY
-
-**Claim.** A VWAP-trend entry with an ATR stop and a VIX filter makes money on SPY 30-minute bars.
-
-**Method.** The test covered 499 sessions and 6,457 bars, with entries at the next bar's open and costs of 0 to 2 bps per side. It added a 200-shift session null, one-at-a-time parameter changes, a concentration check, and model-wringer on every eligible bar. [`vwap_project/edge_report.txt`, all figures here]
-
-**Result.**
-- At 1 bps per side: **22 trades, +393 bps, profit factor 2.42**, t = +1.45. The per-session interval is [−0.19, +2.02].
-- **Three trades carry it.** Remove the best trade and the total is +199 bps. Remove the best two and it is +85. Remove the best three and it is **+8**. Longs averaged +1.1 bps, so the shorts did all the work.
-- Moving the signals to other sessions gave **p = 0.050**, and that is before accounting for the parameters I tried.
-- model-wringer over 4,462 bars: AUC **0.500**, which loses to a free momentum rule (ΔAUC −0.039 [−0.068, −0.003]). **Verdict: FAIL.**
-
-**What would have fooled me.** A profit factor of 2.42 looks strong, and every single-parameter change stayed positive. With n = 22, though, the neighbouring settings mostly trade the same few days, so they are not independent confirmation. *(That last point is my inference, not a reported figure.)*
-
-## 3. fomo-tracker, a Solana memecoin paper trader
+## 2. fomo-tracker, a Solana memecoin paper trader
 
 **Claim.** Buying freshly graduated memecoins on momentum and riding a trailing stop is profitable after slippage.
 
@@ -54,7 +40,7 @@ Each number is followed by its source file in brackets. "(log)" marks a figure q
 - **A positive later half made of one trade.** At 100 trades, the later half showed **+5.3%**. A single verified 15× trade produced all of it, and without that trade the half was **−9.2%** [−13.6, −4.3]. [`fomo-tracker/research/BACKLOG.md` Q134 (log)]
 - **Data bugs that faked results in both directions.** Missing liquidity fields were recorded as −100% "rugs". Zero proceeds were written as null. [`BACKLOG.md` Q38/Q57 (log)]
 
-## 4. EDGELAB, the research loop behind fomo-tracker
+## 3. EDGELAB, the research loop behind fomo-tracker
 
 **Claim.** A disciplined question queue can find a repeatable edge in memecoin microstructure.
 
